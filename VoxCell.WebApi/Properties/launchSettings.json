@@ -1,0 +1,26 @@
+﻿{
+	"$schema": "https://json.schemastore.org/launchsettings.json",
+	"profiles": {
+		"http": {
+			"commandName": "Project",
+			"dotnetRunMessages": true,
+			"launchBrowser": false,
+			"applicationUrl": "http://localhost:5235",
+			"environmentVariables": {
+				"ASPNETCORE_ENVIRONMENT": "Development"
+			}
+		},
+		"https": {
+			"commandName": "Project",
+			"dotnetRunMessages": true,
+			"launchBrowser": false,
+			"applicationUrl": "https://localhost:7109;http://localhost:5235",
+			"environmentVariables": {
+				"ASPNETCORE_ENVIRONMENT": "Development",
+				"GOOGLE_SA_JSON_PATH": "D:\\Projects\\VoxCell\\VoxCellJsonKey.json",
+				"GOOGLE_SHEET_ID": "1XFLlRkpvfo72Boaxz_qwCu7W2sp9hAcEYwlRUXq-gUg",
+				"SHEETS_ALLOWLIST": "1XFLlRkpvfo72Boaxz_qwCu7W2sp9hAcEYwlRUXq-gUg"
+			}
+		}
+	}
+}

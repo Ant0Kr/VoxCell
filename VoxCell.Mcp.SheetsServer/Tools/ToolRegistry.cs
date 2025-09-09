@@ -21,6 +21,7 @@ namespace VoxCell.Mcp.SheetsServer.Tools
 			{
 				_map["sheets.append_row"] = new AppendRowTool(sheetsClient, allowList);
 				_map["sheets.update_range"] = new UpdateRangeTool(sheetsClient, allowList);
+				_map["sheets.set_cell"] = new SetCellTool(sheetsClient, allowList);
 			}
 		}
 

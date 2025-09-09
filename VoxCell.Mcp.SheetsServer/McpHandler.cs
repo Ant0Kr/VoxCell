@@ -10,19 +10,27 @@ namespace VoxCell.Mcp.SheetsServer
 
 		public McpHandler(ToolRegistry tools) => _tools = tools;
 
-		[JsonRpcMethod("initialize")]
-		public object Initialize()
+		public sealed class InitializeParams
 		{
-			return new
-			{
-				protocolVersion = "2024-11-05",
-				serverInfo = new { name = "voxcell-mcp-sheets", version = "0.1.0" },
-				capabilities = new
-				{
-					tools = new { listChanged = false }
-				}
-			};
+			public string? ProtocolVersion { get; set; }
+			public JsonElement? Capabilities { get; set; }
+			public ClientInfoDto? ClientInfo { get; set; }
 		}
+
+		public sealed class ClientInfoDto
+		{
+			public string? Name { get; set; }
+			public string? Version { get; set; }
+		}
+
+		[JsonRpcMethod("initialize", UseSingleObjectParameterDeserialization = true)]
+		public object Initialize(InitializeParams _)
+	   => new
+	   {
+		   protocolVersion = "2024-11-05",
+		   serverInfo = new { name = "voxcell-mcp", version = "0.1.0" },
+		   capabilities = new { tools = new { listChanged = false } }
+	   };
 
 		[JsonRpcMethod("tools/list")]
 		public object ToolsList()
