@@ -17,6 +17,9 @@ builder.Services.AddHostedService(sp => sp.GetRequiredService<McpProcessClient>(
 
 builder.Services.AddSingleton<IterativeAiOrchestrator>();
 
+// Register OpenAI service
+builder.Services.AddSingleton<OpenAiService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

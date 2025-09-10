@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
 using VoxCell.Mcp.SheetsServer.Google;
 
 namespace VoxCell.Mcp.SheetsServer.Tools
@@ -31,22 +25,29 @@ namespace VoxCell.Mcp.SheetsServer.Tools
 				properties = new
 				{
 					range = new { type = "string", description = "A1 range, e.g. 'Leads!A:E'." },
-					values = new { type = "array", items = new { type = "string" }, description = "Row cells left→right." },
+					values = new { type = "array", items = new { type = "string" }, description = "Row cells left?right." },
 					sheetId = new { type = "string", description = "Optional: override spreadsheet ID (must be allow-listed)." }
 				}
 			}
 		};
 
-		public async Task<object> InvokeAsync(JsonElement args)
+		public async Task<object> InvokeAsync(JObject args)
 		{
-			string range = args.TryGetProperty("range", out var r) ? r.GetString() ?? "" : "";
-			if (!A1Validator.IsValidRange(range)) return new { ok = false, error = "Invalid A1 range." };
+			string range = args["range"]?.ToString() ?? "";
+			if (!A1Validator.IsValidRange(range)) 
+				return new { ok = false, error = "Invalid A1 range." };
 
 			var values = new List<object>();
-			foreach (var v in args.GetProperty("values").EnumerateArray())
-				values.Add(v.ValueKind == JsonValueKind.String ? v.GetString()! : v.ToString());
+			var valuesArray = args["values"] as JArray;
+			if (valuesArray != null)
+			{
+				foreach (var v in valuesArray)
+				{
+					values.Add(v.ToString());
+				}
+			}
 
-			string? sheetOverride = args.TryGetProperty("sheetId", out var so) ? so.GetString() : null;
+			string? sheetOverride = args["sheetId"]?.ToString();
 			if (!string.IsNullOrWhiteSpace(sheetOverride) && !_allow.Contains(sheetOverride!))
 				return new { ok = false, error = "sheetId is not in allow-list." };
 

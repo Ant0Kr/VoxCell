@@ -1,4 +1,5 @@
-﻿using StreamJsonRpc;
+﻿using Newtonsoft.Json.Linq;
+using StreamJsonRpc;
 using System.Text.Json;
 using VoxCell.Mcp.SheetsServer.Tools;
 
@@ -13,7 +14,7 @@ namespace VoxCell.Mcp.SheetsServer
 		public sealed class InitializeParams
 		{
 			public string? ProtocolVersion { get; set; }
-			public JsonElement? Capabilities { get; set; }
+			public JObject? Capabilities { get; set; }
 			public ClientInfoDto? ClientInfo { get; set; }
 		}
 
@@ -39,7 +40,7 @@ namespace VoxCell.Mcp.SheetsServer
 		}
 
 		[JsonRpcMethod("tools/call")]
-		public async Task<object> ToolsCallAsync(string name, JsonElement arguments)
+		public async Task<object> ToolsCallAsync(string name, JObject arguments)
 		{
 			try
 			{

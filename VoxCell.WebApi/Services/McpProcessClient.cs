@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using StreamJsonRpc;
 
 namespace VoxCell.WebApi.Services;
@@ -106,21 +107,18 @@ public sealed class McpProcessClient : IHostedService, IAsyncDisposable
 		}
 	}
 
-	// Get as dynamic object first, then convert to JsonElement to avoid deserialization issues
-	public async Task<JsonElement> ListToolsAsync()
+	public async Task<JObject> ListToolsAsync()
 	{
 		var obj = await _rpc!.InvokeAsync<object>("tools/list");
 		var json = JsonConvert.SerializeObject(obj);
-		using var doc = JsonDocument.Parse(json);
-		return doc.RootElement.Clone(); // Clone so document can be disposed
+		return JObject.Parse(json);
 	}
 
-	public async Task<JsonElement> CallToolAsync(string toolName, JsonElement args, CancellationToken ct)
+	public async Task<JObject> CallToolAsync(string toolName, JObject args, CancellationToken ct)
 	{
 		var obj = await _rpc!.InvokeWithParameterObjectAsync<object>("tools/call", new object[] { toolName, args }, ct);
 		var json = JsonConvert.SerializeObject(obj);
-		using var doc = JsonDocument.Parse(json);
-		return doc.RootElement.Clone(); // Clone so document can be disposed
+		return JObject.Parse(json);
 	}
 
 	public async ValueTask DisposeAsync()
